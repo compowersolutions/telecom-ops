@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  /* Signature palette: industrial slate + safety amber, echoes hi-vis PPE & fiber/cable work */
+  --color-ink-950: #0b1220;
+  --color-ink-900: #0f172a;
+  --color-ink-800: #1b263f;
+  --color-ink-700: #2a3a5c;
+  --color-mist-50: #f8fafc;
+  --color-mist-100: #eef2f7;
+  --color-mist-200: #dbe3ee;
+  --color-mist-500: #64748b;
+
+  --color-signal-500: #f59e0b;   /* safety amber — primary accent */
+  --color-signal-600: #d97e06;
+
+  --color-ok-500: #16a34a;
+  --color-ok-100: #dcfce7;
+  --color-warn-500: #ea580c;
+  --color-warn-100: #ffedd5;
+  --color-danger-500: #dc2626;
+  --color-danger-100: #fee2e2;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+  body {
+    @apply bg-mist-50 text-ink-900 antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: var(--color-signal-500);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature element: signal-bar sync indicator, styled like phone connectivity bars */
+.signal-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.signal-bars span { width: 3px; background: var(--color-mist-200); border-radius: 1px; }
+.signal-bars span:nth-child(1) { height: 4px; }
+.signal-bars span:nth-child(2) { height: 7px; }
+.signal-bars span:nth-child(3) { height: 10px; }
+.signal-bars span:nth-child(4) { height: 14px; }
+.signal-bars.is-online span { background: var(--color-ok-500); }
+.signal-bars.is-syncing span { background: var(--color-signal-500); }
+.signal-bars.is-offline span:nth-child(n+2) { background: var(--color-mist-200); }
+.signal-bars.is-offline span:nth-child(1) { background: var(--color-danger-500); }
